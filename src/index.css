@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "./styles/floral.css";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-ivory: #faf6f4;
+  --bg-porcelain: #ffffff;
+  --bg-blush: #f6e9ed;
+  --bg-blush-soft: #fbf2f5;
+  --ink-primary: #1f171a;
+  --ink-secondary: #5b4950;
+  --ink-muted: #826a73;
+  --accent-rose: #b86b82;
+  --accent-rose-deep: #8f455c;
+  --hairline: rgba(31, 23, 26, 0.11);
+  --hairline-rose: rgba(184, 107, 130, 0.28);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-ivory);
+    color: var(--ink-primary);
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--bg-ivory);
+    color: var(--ink-primary);
+    letter-spacing: -0.005em;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-serif);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-rose-deep);
+    outline-offset: 3px;
+  }
+}
+
+/* Crisp Editorial Underline Link */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Seamless Dual-Track Infinite Marquee */
+@keyframes marquee-track {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.animate-marquee-track {
+  will-change: transform;
+  animation: marquee-track 42s linear infinite;
+}
+
+.group:hover .animate-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Refined thin scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d8b5c0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-rose);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-track {
+    animation: none;
+    transform: none;
+  }
+}

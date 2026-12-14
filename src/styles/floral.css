@@ -1,0 +1,276 @@
+/*
+ * Fine-Art Floral Animation Keyframes
+ *
+ * Adapted for GPU-composited React + SVG rendering from open-source MIT references:
+ * - Falling/swaying petal mechanics inspired by jhammann/sakura (MIT License)
+ * - Staggered stem-to-petal bloom sequence inspired by Dev-tanay/Animated-Flower (MIT License)
+ */
+
+/* ==========================================================================
+   1. Floating & Falling Petals (Organic Multi-Plane Drift)
+   ========================================================================== */
+
+@keyframes petal-fall-drift-left {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6vh, 0) rotate3d(1, 0.3, 0.2, 0deg);
+  }
+  12% {
+    opacity: var(--petal-opacity, 0.42);
+  }
+  28% {
+    transform: translate3d(-24px, 24vh, 0) rotate3d(0.8, 0.9, 0.3, 95deg);
+  }
+  54% {
+    transform: translate3d(12px, 52vh, 0) rotate3d(0.5, 1, 0.4, 195deg);
+  }
+  78% {
+    transform: translate3d(-30px, 78vh, 0) rotate3d(0.9, 0.5, 0.7, 285deg);
+  }
+  88% {
+    opacity: var(--petal-opacity, 0.42);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-48px, 102vh, 0) rotate3d(1, 0.4, 0.6, 360deg);
+  }
+}
+
+@keyframes petal-fall-drift-right {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6vh, 0) rotate3d(0.5, 1, 0.2, 12deg);
+  }
+  14% {
+    opacity: var(--petal-opacity, 0.38);
+  }
+  30% {
+    transform: translate3d(26px, 26vh, 0) rotate3d(0.9, 0.4, 0.6, 110deg);
+  }
+  56% {
+    transform: translate3d(-10px, 54vh, 0) rotate3d(0.6, 1, 0.4, 210deg);
+  }
+  80% {
+    transform: translate3d(30px, 80vh, 0) rotate3d(0.8, 0.7, 0.5, 300deg);
+  }
+  88% {
+    opacity: var(--petal-opacity, 0.38);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(46px, 102vh, 0) rotate3d(0.4, 1, 0.5, 372deg);
+  }
+}
+
+.floral-petal {
+  will-change: transform, opacity;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+.floral-petal--left {
+  animation-name: petal-fall-drift-left;
+}
+
+.floral-petal--right {
+  animation-name: petal-fall-drift-right;
+}
+
+/* ==========================================================================
+   2. Blooming Flower & Living Post-Bloom Motion
+   ========================================================================== */
+
+@keyframes floral-stem-rise {
+  0% {
+    transform: scaleY(0);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes floral-bud-stem-grow {
+  0% {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes floral-leaf-left {
+  0% {
+    transform: rotate(-34deg) scale(0.18);
+    opacity: 0;
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes floral-leaf-right {
+  0% {
+    transform: rotate(34deg) scale(0.18);
+    opacity: 0;
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes floral-petal-unfold {
+  0% {
+    transform: scale(0.18) rotate(var(--petal-start-rot, -16deg));
+    opacity: 0;
+  }
+  70% {
+    opacity: 0.96;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes floral-petal-breathe {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.04) rotate(var(--breathe-rot, 1.5deg));
+  }
+}
+
+@keyframes floral-leaf-flutter {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(2.2deg);
+  }
+  75% {
+    transform: rotate(-1.3deg);
+  }
+}
+
+@keyframes floral-gentle-sway {
+  0%,
+  100% {
+    transform: rotate(-1.4deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes stem-gentle-drift {
+  0%,
+  100% {
+    transform: rotate(-1.1deg);
+  }
+  50% {
+    transform: rotate(1.3deg);
+  }
+}
+
+.bloom-flower {
+  transform-origin: bottom center;
+}
+
+.bloom-flower .bloom-stem,
+.bloom-flower .bloom-bud-stem,
+.bloom-flower .bloom-leaf-low,
+.bloom-flower .bloom-leaf-left,
+.bloom-flower .bloom-leaf-right,
+.bloom-flower .bloom-petal {
+  opacity: 0;
+}
+
+.bloom-flower.is-blooming {
+  animation: floral-gentle-sway var(--sway-duration, 8.8s) ease-in-out var(--sway-delay, 2.1s) infinite;
+}
+
+.bloom-flower.is-blooming .bloom-stem {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: floral-stem-rise 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+}
+
+.bloom-flower.is-blooming .bloom-bud-stem {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  animation: floral-bud-stem-grow 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.52s forwards;
+}
+
+.bloom-flower.is-blooming .bloom-leaf-low {
+  transform-box: fill-box;
+  transform-origin: right bottom;
+  animation:
+    floral-leaf-left 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.44s forwards,
+    floral-leaf-flutter 7.4s ease-in-out 2.2s infinite;
+}
+
+.bloom-flower.is-blooming .bloom-leaf-left {
+  transform-box: fill-box;
+  transform-origin: right bottom;
+  animation:
+    floral-leaf-left 1s cubic-bezier(0.16, 1, 0.3, 1) 0.58s forwards,
+    floral-leaf-flutter 8.2s ease-in-out 2.5s infinite;
+}
+
+.bloom-flower.is-blooming .bloom-leaf-right {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  animation:
+    floral-leaf-right 1s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards,
+    floral-leaf-flutter 7.8s ease-in-out 2.8s infinite;
+}
+
+.bloom-flower.is-blooming .bloom-petal {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation:
+    floral-petal-unfold 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--petal-delay, 1s) forwards,
+    floral-petal-breathe var(--breathe-duration, 7.2s) ease-in-out 2.4s infinite;
+}
+
+.stem-drift {
+  transform-origin: bottom left;
+  animation: stem-gentle-drift 9.4s ease-in-out 1.6s infinite;
+}
+
+/* ==========================================================================
+   3. Reduced Motion Accessibility
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .floral-petal {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .bloom-flower.is-blooming,
+  .stem-drift {
+    animation: none !important;
+  }
+
+  .bloom-flower .bloom-stem,
+  .bloom-flower .bloom-bud-stem,
+  .bloom-flower .bloom-leaf-low,
+  .bloom-flower .bloom-leaf-left,
+  .bloom-flower .bloom-leaf-right,
+  .bloom-flower .bloom-petal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

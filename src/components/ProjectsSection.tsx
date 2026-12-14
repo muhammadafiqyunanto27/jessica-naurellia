@@ -21,73 +21,73 @@ const CATEGORIES: ProjectCategory[] = [
 
 const ARCHIVE_COLLAGE_8 = [
   {
-    wrapper: "w-full sm:col-span-7 lg:col-span-5 lg:mt-0",
-    ratio: "aspect-[3/4.1]",
+    wrapper: "col-span-10 sm:col-span-7 lg:col-span-5 lg:mt-0",
+    ratio: "aspect-[3/4] sm:aspect-[3/4.1]",
   },
   {
-    wrapper:
-      "w-[84%] ml-auto sm:w-full sm:ml-0 sm:col-span-5 sm:mt-10 lg:col-span-3 lg:mt-16",
+    wrapper: "col-span-6 mt-6 sm:col-span-5 sm:mt-10 lg:col-span-3 lg:mt-16",
     ratio: "aspect-[3/4]",
   },
   {
-    wrapper: "w-[92%] sm:w-full sm:col-span-6 lg:col-span-4 lg:mt-4",
-    ratio: "aspect-[4/5.2]",
+    wrapper: "col-span-6 mt-0 sm:col-span-6 sm:mt-0 lg:col-span-4 lg:mt-4",
+    ratio: "aspect-[3/4.6] sm:aspect-[4/5.2]",
   },
   {
     wrapper:
-      "w-[86%] ml-auto sm:w-full sm:ml-0 sm:col-span-6 sm:mt-8 lg:col-span-4 lg:col-start-2 lg:mt-0",
-    ratio: "aspect-[3/4.2]",
+      "col-span-10 col-start-3 sm:col-span-6 sm:col-start-auto sm:mt-8 lg:col-span-4 lg:col-start-2 lg:mt-0",
+    ratio: "aspect-[3/4.5] sm:aspect-[3/4.2]",
   },
   {
     wrapper:
-      "w-full sm:col-span-8 sm:col-start-3 lg:col-span-5 lg:col-start-7 lg:mt-10",
-    ratio: "aspect-[4/4.6]",
+      "col-span-12 sm:col-span-8 sm:col-start-3 lg:col-span-5 lg:col-start-7 lg:mt-10",
+    ratio: "aspect-[2/3] sm:aspect-[4/4.6]",
   },
   {
-    wrapper: "w-[82%] sm:w-full sm:col-span-5 lg:col-span-3 lg:mt-12",
-    ratio: "aspect-[3/4]",
+    wrapper: "col-span-6 mt-0 sm:col-span-5 sm:mt-0 lg:col-span-3 lg:mt-12",
+    ratio: "aspect-[9/15] sm:aspect-[3/4]",
   },
   {
-    wrapper: "w-full sm:col-span-7 sm:mt-6 lg:col-span-5 lg:mt-0",
-    ratio: "aspect-[4/5]",
+    wrapper: "col-span-6 mt-7 sm:col-span-7 sm:mt-6 lg:col-span-5 lg:mt-0",
+    ratio: "aspect-[3/4.4] sm:aspect-[4/5]",
   },
   {
     wrapper:
-      "w-[84%] ml-auto sm:w-full sm:ml-0 sm:col-span-6 sm:col-start-4 lg:col-span-4 lg:col-start-auto lg:mt-14",
-    ratio: "aspect-[2/3]",
+      "col-span-9 col-start-2 sm:col-span-6 sm:col-start-4 lg:col-span-4 lg:col-start-auto lg:mt-14",
+    ratio: "aspect-[3/4.6] sm:aspect-[2/3]",
   },
 ] as const;
 
 const ARCHIVE_COLLAGE_4 = [
   {
-    wrapper: "w-full sm:col-span-6 lg:col-span-5 lg:mt-0",
-    ratio: "aspect-[3/4.2]",
+    wrapper: "col-span-10 sm:col-span-6 lg:col-span-5 lg:mt-0",
+    ratio: "aspect-[3/4.5] sm:aspect-[3/4.2]",
   },
   {
     wrapper:
-      "w-[84%] ml-auto sm:w-full sm:ml-0 sm:col-span-6 sm:mt-10 lg:col-span-4 lg:col-start-8 lg:mt-14",
-    ratio: "aspect-[3/4]",
-  },
-  {
-    wrapper: "w-full sm:col-span-7 lg:col-span-5 lg:col-start-2 lg:mt-2",
-    ratio: "aspect-[4/4.6]",
+      "col-span-6 mt-0 sm:col-span-6 sm:mt-10 lg:col-span-4 lg:col-start-8 lg:mt-14",
+    ratio: "aspect-[3/4.6] sm:aspect-[3/4]",
   },
   {
     wrapper:
-      "w-[86%] ml-auto sm:w-full sm:ml-0 sm:col-span-5 sm:mt-8 lg:col-span-4 lg:col-start-8 lg:mt-12",
-    ratio: "aspect-[4/5.2]",
+      "col-span-6 mt-7 sm:col-span-7 sm:mt-0 lg:col-span-5 lg:col-start-2 lg:mt-2",
+    ratio: "aspect-[2/3] sm:aspect-[4/4.6]",
+  },
+  {
+    wrapper:
+      "col-span-10 col-start-3 sm:col-span-5 sm:col-start-auto sm:mt-8 lg:col-span-4 lg:col-start-8 lg:mt-12",
+    ratio: "aspect-[9/14.5] sm:aspect-[4/5.2]",
   },
 ] as const;
 
 const ARCHIVE_COLLAGE_2 = [
   {
-    wrapper: "w-full sm:col-span-7 lg:col-span-5 lg:col-start-1 lg:mt-0",
+    wrapper: "col-span-10 sm:col-span-7 lg:col-span-5 lg:col-start-1 lg:mt-0",
     ratio: "aspect-[3/4.2]",
   },
   {
     wrapper:
-      "w-[84%] ml-auto sm:w-full sm:ml-0 sm:col-span-5 sm:mt-12 lg:col-span-4 lg:col-start-7 lg:mt-16",
-    ratio: "aspect-[3/4]",
+      "col-span-9 col-start-4 sm:col-span-5 sm:col-start-auto sm:mt-12 lg:col-span-4 lg:col-start-7 lg:mt-16",
+    ratio: "aspect-[3/4.2] sm:aspect-[3/4]",
   },
 ] as const;
 
@@ -123,7 +123,7 @@ export function ProjectsSection({
   return (
     <section
       id="projects"
-      className="relative scroll-mt-20 overflow-hidden bg-[#FAF6F4] py-14 sm:py-16 lg:py-20"
+      className="relative scroll-mt-20 overflow-hidden bg-[#FAF6F4] py-12 sm:py-16 lg:py-20"
     >
       <FloatingPetals count={4} className="z-0 opacity-75" />
 
@@ -147,15 +147,15 @@ export function ProjectsSection({
         </div>
 
         {/* Heading & Filter Tabs */}
-        <div className="mt-9 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-          <h2 className="font-serif text-4xl font-light leading-[1.06] text-[#1F171A] sm:text-5xl">
+        <div className="mt-8 flex flex-col justify-between gap-4 sm:mt-9 sm:gap-5 lg:flex-row lg:items-end">
+          <h2 className="font-serif text-3xl font-light leading-[1.06] text-[#1F171A] sm:text-4xl lg:text-5xl">
             Archive
           </h2>
 
           <div
             role="tablist"
             aria-label="Filter projects by brand"
-            className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-[rgba(31,23,26,0.1)] pb-2"
+            className="flex items-center gap-x-5 overflow-x-auto border-b border-[rgba(31,23,26,0.1)] pb-2 sm:flex-wrap sm:gap-x-6 sm:overflow-visible"
           >
             {CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
@@ -166,7 +166,7 @@ export function ProjectsSection({
                   aria-selected={isActive}
                   type="button"
                   onClick={() => setActiveCategory(category)}
-                  className={`relative pb-2 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors ${
+                  className={`relative shrink-0 touch-manipulation whitespace-nowrap py-1.5 pb-2 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors ${
                     isActive
                       ? "text-[#1F171A]"
                       : "text-[#826A73] hover:text-[#1F171A]"
@@ -194,7 +194,7 @@ export function ProjectsSection({
         </div>
 
         {/* Asymmetric Editorial Collage Archive Grid */}
-        <div className="mt-10 grid grid-cols-1 items-start gap-x-6 gap-y-10 sm:grid-cols-12 lg:gap-x-8 lg:gap-y-12">
+        <div className="mt-8 grid grid-cols-12 items-start gap-x-3.5 gap-y-7 sm:mt-10 sm:gap-x-6 sm:gap-y-10 lg:gap-x-8 lg:gap-y-12">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => {
               const slot = collagePreset[index % collagePreset.length];
@@ -231,19 +231,19 @@ export function ProjectsSection({
                       />
                     </div>
 
-                    <div className="mt-2.5 flex items-baseline justify-between gap-3 border-t border-[rgba(31,23,26,0.1)] pt-2">
-                      <div>
-                        <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#8F455C]">
-                          <span className="mr-2 font-serif italic text-[#826A73]">
+                    <div className="mt-2 flex flex-col gap-0.5 border-t border-[rgba(31,23,26,0.1)] pt-2 sm:mt-2.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
+                      <div className="min-w-0">
+                        <p className="text-[9.5px] font-medium uppercase leading-snug tracking-[0.14em] text-[#8F455C] sm:text-[10px] sm:tracking-[0.18em]">
+                          <span className="mr-1.5 font-serif italic text-[#826A73] sm:mr-2">
                             {String(index + 1).padStart(2, "0")}
                           </span>
                           {project.brand}
                         </p>
-                        <h3 className="mt-0.5 font-serif text-xl font-normal text-[#1F171A] transition-colors group-hover:text-[#8F455C]">
+                        <h3 className="mt-0.5 font-serif text-[15px] font-normal leading-snug text-[#1F171A] transition-colors group-hover:text-[#8F455C] sm:text-xl">
                           {project.title}
                         </h3>
                       </div>
-                      <span className="shrink-0 text-[10px] font-medium uppercase tracking-[0.16em] text-[#826A73]">
+                      <span className="text-[9.5px] font-medium uppercase tracking-[0.14em] text-[#826A73] sm:shrink-0 sm:text-[10px] sm:tracking-[0.16em]">
                         {project.platform}
                       </span>
                     </div>

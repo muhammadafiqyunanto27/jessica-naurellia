@@ -24,7 +24,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-20 overflow-hidden pb-44 pt-14 sm:pb-48 sm:pt-16 lg:py-20"
+      className="relative scroll-mt-20 overflow-hidden pb-32 pt-12 sm:pb-36 sm:pt-16 lg:py-20"
       style={{
         background: "linear-gradient(180deg, #FAF6F4 0%, #F5E6EB 100%)",
       }}
@@ -34,18 +34,18 @@ export function ContactSection() {
       {/* Mobile & Tablet Twin-Species Bottom-Right Composition */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-4 z-0 flex items-end lg:hidden"
+        className="pointer-events-none absolute bottom-0 right-2 z-0 flex items-end sm:right-4 lg:hidden"
       >
         <WildflowerSprig
           variant="ivory"
-          size={105}
+          size={86}
           swayDuration={10.2}
           swayDelay={2.7}
-          className="-mr-6 opacity-82"
+          className="-mr-5 opacity-82"
         />
         <BloomingFlower
           variant="rose"
-          size={134}
+          size={112}
           flip
           swayDuration={8.0}
           swayDelay={2.0}
@@ -60,31 +60,31 @@ export function ContactSection() {
           subtle
         />
 
-        <div className="mt-8 grid items-start gap-8 lg:mt-10 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-7 grid items-start gap-8 sm:mt-8 md:grid-cols-12 md:gap-8 lg:mt-10 lg:gap-12">
           {/* Left Editorial Statement & 3-Stem Multi-Species Composition */}
           <motion.div
             initial={prefersReduced ? false : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.55 }}
-            className="lg:col-span-6"
+            className="min-w-0 md:col-span-5 lg:col-span-6"
           >
-            <h2 className="font-serif text-5xl font-light leading-[1.02] text-[#1F171A] sm:text-6xl lg:text-[4.15rem]">
+            <h2 className="font-serif text-[2.45rem] font-light leading-[1.04] text-[#1F171A] sm:text-5xl lg:text-[4.15rem] lg:leading-[1.02]">
               Let&apos;s Work
               <span className="block italic text-[#8F455C]">Together</span>
             </h2>
 
-            <p className="mt-4 text-[15px] leading-[1.7] text-[#5B4950]">
+            <p className="mt-3.5 text-[14.5px] leading-[1.7] text-[#5B4950] sm:mt-4 sm:text-[15px]">
               {PROFILE.location} · Available for bookings &amp; remote
               collaborations.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-6">
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3.5 sm:mt-7 sm:gap-6">
               <a
                 href={PROFILE.contacts.whatsappBooking.href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-3 bg-[#1F171A] px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#FAF6F4] transition-colors duration-300 hover:bg-[#8F455C]"
+                className="inline-flex min-h-[44px] touch-manipulation items-center gap-3 bg-[#1F171A] px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#FAF6F4] transition-colors duration-300 hover:bg-[#8F455C] sm:px-7"
               >
                 <span>WhatsApp Booking</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -93,7 +93,7 @@ export function ContactSection() {
               <a
                 href={PROFILE.pdfUrl}
                 download={PROFILE.pdfFilename}
-                className="editorial-link inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[#1F171A] hover:text-[#8F455C]"
+                className="editorial-link inline-flex touch-manipulation items-center gap-2 py-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[#1F171A] hover:text-[#8F455C]"
               >
                 <ArrowDownToLine className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Download Combined PDF</span>
@@ -136,11 +136,11 @@ export function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.55, delay: 0.08 }}
-            className="lg:col-span-6"
+            className="min-w-0 md:col-span-7 lg:col-span-6"
           >
             <dl className="divide-y divide-[rgba(31,23,26,0.14)] border-y border-[rgba(31,23,26,0.14)]">
-              <div className="flex flex-wrap items-baseline justify-between gap-3 py-4">
-                <div>
+              <div className="flex items-center justify-between gap-3 py-3.5 sm:py-4">
+                <div className="min-w-0">
                   <dt className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#826A73]">
                     {PROFILE.contacts.whatsappBooking.label}
                   </dt>
@@ -149,7 +149,7 @@ export function ContactSection() {
                       href={PROFILE.contacts.whatsappBooking.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-serif text-2xl font-normal text-[#1F171A] transition-colors hover:text-[#8F455C]"
+                      className="break-all font-serif text-[1.2rem] font-normal text-[#1F171A] transition-colors hover:text-[#8F455C] min-[390px]:text-[1.35rem] sm:break-normal sm:text-2xl"
                     >
                       {PROFILE.contacts.whatsappBooking.display}
                     </a>
@@ -160,14 +160,14 @@ export function ContactSection() {
                   onClick={() =>
                     handleCopy("booking", PROFILE.contacts.whatsappBooking.display)
                   }
-                  className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#8F455C] hover:text-[#1F171A]"
+                  className="-mr-2.5 inline-flex min-h-[40px] shrink-0 touch-manipulation items-center px-2.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#8F455C] hover:text-[#1F171A]"
                 >
                   {copiedKey === "booking" ? "Copied" : "Copy"}
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-baseline justify-between gap-3 py-4">
-                <div>
+              <div className="flex items-center justify-between gap-3 py-3.5 sm:py-4">
+                <div className="min-w-0">
                   <dt className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#826A73]">
                     {PROFILE.contacts.whatsappDirect.label}
                   </dt>
@@ -176,7 +176,7 @@ export function ContactSection() {
                       href={PROFILE.contacts.whatsappDirect.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-serif text-2xl font-normal text-[#1F171A] transition-colors hover:text-[#8F455C]"
+                      className="break-all font-serif text-[1.2rem] font-normal text-[#1F171A] transition-colors hover:text-[#8F455C] min-[390px]:text-[1.35rem] sm:break-normal sm:text-2xl"
                     >
                       {PROFILE.contacts.whatsappDirect.display}
                     </a>
@@ -187,21 +187,21 @@ export function ContactSection() {
                   onClick={() =>
                     handleCopy("direct", PROFILE.contacts.whatsappDirect.display)
                   }
-                  className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#8F455C] hover:text-[#1F171A]"
+                  className="-mr-2.5 inline-flex min-h-[40px] shrink-0 touch-manipulation items-center px-2.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#8F455C] hover:text-[#1F171A]"
                 >
                   {copiedKey === "direct" ? "Copied" : "Copy"}
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-baseline justify-between gap-3 py-4">
-                <div>
+              <div className="flex items-center justify-between gap-3 py-3.5 sm:py-4">
+                <div className="min-w-0">
                   <dt className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#826A73]">
                     Email
                   </dt>
                   <dd className="mt-1">
                     <a
                       href={PROFILE.contacts.email.href}
-                      className="font-serif text-2xl font-normal text-[#1F171A] transition-colors hover:text-[#8F455C]"
+                      className="break-all font-serif text-[1.2rem] font-normal text-[#1F171A] transition-colors hover:text-[#8F455C] min-[390px]:text-[1.35rem] sm:break-normal sm:text-2xl"
                     >
                       {PROFILE.contacts.email.display}
                     </a>
@@ -212,14 +212,14 @@ export function ContactSection() {
                   onClick={() =>
                     handleCopy("email", PROFILE.contacts.email.display)
                   }
-                  className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#8F455C] hover:text-[#1F171A]"
+                  className="-mr-2.5 inline-flex min-h-[40px] shrink-0 touch-manipulation items-center px-2.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#8F455C] hover:text-[#1F171A]"
                 >
                   {copiedKey === "email" ? "Copied" : "Copy"}
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-baseline justify-between gap-3 py-4">
-                <div>
+              <div className="flex items-center justify-between gap-3 py-3.5 sm:py-4">
+                <div className="min-w-0">
                   <dt className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#826A73]">
                     Instagram
                   </dt>
@@ -228,7 +228,7 @@ export function ContactSection() {
                       href={PROFILE.contacts.instagram.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-serif text-2xl font-normal text-[#1F171A] transition-colors hover:text-[#8F455C]"
+                      className="break-all font-serif text-[1.2rem] font-normal text-[#1F171A] transition-colors hover:text-[#8F455C] min-[390px]:text-[1.35rem] sm:break-normal sm:text-2xl"
                     >
                       {PROFILE.contacts.instagram.handle}
                     </a>
@@ -238,15 +238,15 @@ export function ContactSection() {
                   href={PROFILE.contacts.instagram.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#8F455C] hover:text-[#1F171A]"
+                  className="-mr-2.5 inline-flex min-h-[40px] shrink-0 touch-manipulation items-center gap-1 px-2.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#8F455C] hover:text-[#1F171A]"
                 >
                   <span>Visit</span>
                   <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-baseline justify-between gap-3 py-4">
-                <div>
+              <div className="flex items-center justify-between gap-3 py-3.5 sm:py-4">
+                <div className="min-w-0">
                   <dt className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#826A73]">
                     TikTok
                   </dt>
@@ -255,7 +255,7 @@ export function ContactSection() {
                       href={PROFILE.contacts.tiktok.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-serif text-2xl font-normal text-[#1F171A] transition-colors hover:text-[#8F455C]"
+                      className="break-all font-serif text-[1.2rem] font-normal text-[#1F171A] transition-colors hover:text-[#8F455C] min-[390px]:text-[1.35rem] sm:break-normal sm:text-2xl"
                     >
                       {PROFILE.contacts.tiktok.handle}
                     </a>
@@ -265,7 +265,7 @@ export function ContactSection() {
                   href={PROFILE.contacts.tiktok.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#8F455C] hover:text-[#1F171A]"
+                  className="-mr-2.5 inline-flex min-h-[40px] shrink-0 touch-manipulation items-center gap-1 px-2.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#8F455C] hover:text-[#1F171A]"
                 >
                   <span>Visit</span>
                   <ArrowUpRight className="h-3 w-3" aria-hidden="true" />

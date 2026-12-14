@@ -8,19 +8,19 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="scroll-mt-20 bg-[#FFFFFF] py-14 sm:py-16 lg:py-20"
+      className="scroll-mt-20 bg-[#FFFFFF] py-12 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
         <EditorialRule title="Capabilities" subtle />
 
-        <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
-            <h2 className="font-serif text-4xl font-light leading-[1.08] text-[#1F171A] sm:text-5xl">
+        <div className="mt-7 grid gap-8 sm:mt-8 md:grid-cols-12 md:gap-8 lg:mt-10 lg:gap-12">
+          <div className="md:col-span-3 lg:col-span-4">
+            <h2 className="font-serif text-3xl font-light leading-[1.08] text-[#1F171A] sm:text-4xl lg:text-5xl">
               Skills
             </h2>
           </div>
 
-          <div className="grid gap-10 sm:grid-cols-2 lg:col-span-8 lg:gap-14">
+          <div className="grid gap-8 sm:grid-cols-2 sm:gap-10 md:col-span-9 lg:col-span-8 lg:gap-14">
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}

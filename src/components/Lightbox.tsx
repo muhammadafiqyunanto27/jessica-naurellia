@@ -56,7 +56,7 @@ export function Lightbox({
           exit={prefersReduced ? { opacity: 0 } : { opacity: 0 }}
           transition={{ duration: 0.22 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A1316]/94 p-4 sm:p-8"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A1316]/94 p-3 sm:p-8"
         >
           <motion.div
             initial={prefersReduced ? false : { opacity: 0, y: 10 }}
@@ -64,10 +64,10 @@ export function Lightbox({
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
             transition={{ duration: 0.24 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[92vh] w-full max-w-5xl flex-col bg-[#FAF6F4]"
+            className="relative flex max-h-[92dvh] w-full max-w-5xl flex-col bg-[#FAF6F4]"
           >
             {/* Top Toolbar */}
-            <div className="flex items-center justify-between border-b border-[rgba(31,23,26,0.12)] px-5 py-3.5 sm:px-7">
+            <div className="flex items-center justify-between border-b border-[rgba(31,23,26,0.12)] px-4 py-3 sm:px-7 sm:py-3.5">
               <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#8F455C]">
                 Plate {String(currentIndex + 1).padStart(2, "0")} /{" "}
                 {String(slides.length).padStart(2, "0")}
@@ -76,7 +76,7 @@ export function Lightbox({
                 type="button"
                 onClick={onClose}
                 aria-label="Close preview"
-                className="inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#1F171A] hover:text-[#8F455C]"
+                className="-mr-2 inline-flex min-h-[40px] touch-manipulation items-center gap-1.5 px-2 text-[10px] font-medium uppercase tracking-[0.2em] text-[#1F171A] hover:text-[#8F455C]"
               >
                 <span>Close</span>
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -84,7 +84,7 @@ export function Lightbox({
             </div>
 
             {/* Image Stage */}
-            <div className="relative flex h-[54vh] min-h-[280px] w-full items-center justify-center bg-[#F3ECEE] p-4 sm:h-[62vh] sm:p-8">
+            <div className="relative flex h-[48dvh] min-h-[240px] w-full items-center justify-center bg-[#F3ECEE] p-3 sm:h-[62vh] sm:p-8">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.img
                   key={currentSlide.image}
@@ -108,7 +108,7 @@ export function Lightbox({
                       )
                     }
                     aria-label="Previous plate"
-                    className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-[rgba(31,23,26,0.15)] bg-[#FAF6F4]/95 text-[#1F171A] transition-colors hover:border-[#8F455C] hover:text-[#8F455C] sm:left-5"
+                    className="absolute left-2.5 top-1/2 flex h-11 w-11 -translate-y-1/2 touch-manipulation items-center justify-center border border-[rgba(31,23,26,0.15)] bg-[#FAF6F4]/95 text-[#1F171A] transition-colors hover:border-[#8F455C] hover:text-[#8F455C] sm:left-5 sm:h-10 sm:w-10"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -118,7 +118,7 @@ export function Lightbox({
                       onChangeIndex((currentIndex + 1) % slides.length)
                     }
                     aria-label="Next plate"
-                    className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-[rgba(31,23,26,0.15)] bg-[#FAF6F4]/95 text-[#1F171A] transition-colors hover:border-[#8F455C] hover:text-[#8F455C] sm:right-5"
+                    className="absolute right-2.5 top-1/2 flex h-11 w-11 -translate-y-1/2 touch-manipulation items-center justify-center border border-[rgba(31,23,26,0.15)] bg-[#FAF6F4]/95 text-[#1F171A] transition-colors hover:border-[#8F455C] hover:text-[#8F455C] sm:right-5 sm:h-10 sm:w-10"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -127,13 +127,13 @@ export function Lightbox({
             </div>
 
             {/* Plate Metadata */}
-            <div className="border-t border-[rgba(31,23,26,0.12)] bg-[#FAF6F4] px-5 py-4 sm:px-7">
+            <div className="overflow-y-auto border-t border-[rgba(31,23,26,0.12)] bg-[#FAF6F4] px-4 py-3.5 sm:px-7 sm:py-4">
               {currentSlide.subtitle && (
                 <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#8F455C]">
                   {currentSlide.subtitle}
                 </p>
               )}
-              <h3 className="mt-1 font-serif text-2xl font-normal text-[#1F171A]">
+              <h3 className="mt-1 font-serif text-xl font-normal text-[#1F171A] sm:text-2xl">
                 {currentSlide.title}
               </h3>
               {currentSlide.description && (

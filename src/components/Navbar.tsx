@@ -118,7 +118,7 @@ export function Navbar({ onNavigate }: NavbarProps) {
         <a
           href="#hero"
           onClick={(e) => handleLinkClick(e, "hero")}
-          className="shrink-0 whitespace-nowrap font-serif text-lg font-medium tracking-[0.14em] text-[#1F171A] uppercase transition-colors hover:text-[#8F455C] sm:text-xl"
+          className="shrink-0 whitespace-nowrap font-serif text-[15px] font-medium tracking-[0.12em] text-[#1F171A] uppercase transition-colors hover:text-[#8F455C] min-[375px]:text-lg sm:text-xl sm:tracking-[0.14em]"
         >
           Jessica{" "}
           <span className="italic font-normal text-[#8F455C]">Naurellia</span>
@@ -176,7 +176,7 @@ export function Navbar({ onNavigate }: NavbarProps) {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-controls="mobile-editorial-menu"
-          className="shrink-0 border border-[rgba(31,23,26,0.18)] px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#1F171A] transition-colors hover:border-[#8F455C] hover:text-[#8F455C] lg:hidden"
+          className="min-h-[42px] shrink-0 touch-manipulation border border-[rgba(31,23,26,0.18)] px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[#1F171A] transition-colors hover:border-[#8F455C] hover:text-[#8F455C] lg:hidden"
         >
           {mobileOpen ? "Close" : "Menu"}
         </button>
@@ -191,7 +191,7 @@ export function Navbar({ onNavigate }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="flex min-h-[calc(100dvh-4.5rem)] flex-col justify-between border-t border-[rgba(31,23,26,0.1)] bg-[#FAF6F4] px-5 pb-10 pt-6 sm:px-8 lg:hidden"
+            className="flex max-h-[calc(100dvh-4.5rem)] min-h-[calc(100dvh-4.5rem)] flex-col justify-between overflow-y-auto border-t border-[rgba(31,23,26,0.1)] bg-[#FAF6F4] px-5 pb-10 pt-5 sm:px-8 sm:pt-6 lg:hidden"
           >
             <ul className="divide-y divide-[rgba(31,23,26,0.08)]">
               {NAV_LINKS.map((item, idx) => {
@@ -202,7 +202,7 @@ export function Navbar({ onNavigate }: NavbarProps) {
                       href={`#${item.id}`}
                       onClick={(e) => handleLinkClick(e, item.id)}
                       aria-current={isActive ? "location" : undefined}
-                      className={`flex items-baseline justify-between py-3.5 font-serif text-2xl font-normal transition-colors ${
+                      className={`flex min-h-[48px] touch-manipulation items-baseline justify-between py-3.5 font-serif text-2xl font-normal transition-colors ${
                         isActive
                           ? "text-[#8F455C]"
                           : "text-[#1F171A] hover:text-[#8F455C]"

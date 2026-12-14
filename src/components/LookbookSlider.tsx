@@ -33,7 +33,7 @@ export function LookbookSlider({ onOpenLightbox }: LookbookSliderProps) {
   return (
     <div
       aria-label="Featured lookbook slider"
-      className="relative border-b border-[rgba(31,23,26,0.12)] pb-12"
+      className="relative overflow-x-clip border-b border-[rgba(31,23,26,0.12)] pb-10 sm:pb-12"
     >
       {/* Subtle Multi-Species Botanical Accent in Lower-Right Open Space */}
       <div
@@ -51,7 +51,7 @@ export function LookbookSlider({ onOpenLightbox }: LookbookSliderProps) {
       </div>
 
       {/* Header & Controls */}
-      <div className="relative z-10 mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="relative z-10 mb-5 flex items-center justify-between gap-3 sm:mb-6">
         <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#8F455C]">
           Lookbook
         </span>
@@ -61,32 +61,38 @@ export function LookbookSlider({ onOpenLightbox }: LookbookSliderProps) {
             type="button"
             onClick={goToPrev}
             aria-label="Previous slide"
-            className="flex h-10 w-10 items-center justify-center border border-[rgba(31,23,26,0.18)] bg-[#FFFFFF] text-[#1F171A] transition-colors hover:border-[#8F455C] hover:text-[#8F455C]"
+            className="flex h-11 w-11 touch-manipulation items-center justify-center border border-[rgba(31,23,26,0.18)] bg-[#FFFFFF] text-[#1F171A] transition-colors hover:border-[#8F455C] hover:text-[#8F455C] active:bg-[#F4ECEE] md:h-10 md:w-10"
           >
-            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+            <ChevronLeft
+              className="h-[18px] w-[18px] md:h-4 md:w-4"
+              aria-hidden="true"
+            />
           </button>
           <button
             type="button"
             onClick={goToNext}
             aria-label="Next slide"
-            className="flex h-10 w-10 items-center justify-center border border-[rgba(31,23,26,0.18)] bg-[#FFFFFF] text-[#1F171A] transition-colors hover:border-[#8F455C] hover:text-[#8F455C]"
+            className="flex h-11 w-11 touch-manipulation items-center justify-center border border-[rgba(31,23,26,0.18)] bg-[#FFFFFF] text-[#1F171A] transition-colors hover:border-[#8F455C] hover:text-[#8F455C] active:bg-[#F4ECEE] md:h-10 md:w-10"
           >
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            <ChevronRight
+              className="h-[18px] w-[18px] md:h-4 md:w-4"
+              aria-hidden="true"
+            />
           </button>
         </div>
       </div>
 
-      {/* Balanced Editorial Stage — Fixed Height Across Portrait & Landscape Slides */}
-      <div className="relative z-10 grid items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
+      {/* Balanced Editorial Stage — Single Column on Mobile, Two Columns on Tablet & Desktop */}
+      <div className="relative z-10 grid grid-cols-1 gap-6 sm:gap-7 md:grid-cols-12 md:items-stretch md:gap-8 lg:gap-12">
         {/* Stable Fixed-Size Main Photograph Frame */}
-        <div className="lg:col-span-6">
+        <div className="min-w-0 md:col-span-6">
           <button
             type="button"
             onClick={() => onOpenLightbox(LOOKBOOK_SLIDES, activeIndex)}
             aria-label={`Inspect ${current.title} in full view`}
-            className="group relative block w-full overflow-hidden border border-[rgba(31,23,26,0.07)] bg-[#F4ECEE] text-left"
+            className="group relative block w-full touch-manipulation overflow-hidden border border-[rgba(31,23,26,0.07)] bg-[#F4ECEE] text-left"
           >
-            <div className="relative flex h-[340px] w-full items-center justify-center overflow-hidden p-3 sm:h-[430px] sm:p-5 lg:h-[500px] lg:p-6">
+            <div className="relative flex h-[360px] w-full items-center justify-center overflow-hidden p-3 sm:h-[420px] sm:p-4 md:h-[440px] md:p-5 lg:h-[500px] lg:p-6">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={current.id}
@@ -111,7 +117,7 @@ export function LookbookSlider({ onOpenLightbox }: LookbookSliderProps) {
                 </motion.div>
               </AnimatePresence>
 
-              <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center bg-[#FAF6F4]/90 text-[#1F171A] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center bg-[#FAF6F4]/90 text-[#1F171A] opacity-85 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100">
                 <Expand className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
             </div>
@@ -119,21 +125,21 @@ export function LookbookSlider({ onOpenLightbox }: LookbookSliderProps) {
         </div>
 
         {/* Minimalist Editorial Copy, Active Project Metadata & Compact Thumbnails */}
-        <div className="flex flex-col justify-between gap-7 lg:col-span-6 lg:min-h-[500px] lg:py-1">
+        <div className="flex min-w-0 flex-col justify-between gap-6 md:col-span-6 md:min-h-[440px] md:py-0.5 lg:min-h-[500px] lg:gap-7 lg:py-1">
           <div>
             <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#8F455C]">
               LOOKBOOK · SELECTED WORK
             </p>
-            <h3 className="mt-2.5 font-serif text-2xl font-light leading-[1.18] tracking-[-0.01em] text-[#1F171A] sm:text-[1.95rem]">
+            <h3 className="mt-2.5 break-words font-serif text-[1.65rem] font-light leading-[1.18] tracking-[-0.01em] text-[#1F171A] sm:text-[1.85rem] md:text-[1.75rem] lg:text-[1.95rem]">
               A Collection of Visual Stories.
             </h3>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-[#5B4950]">
+            <p className="mt-2.5 max-w-md text-[13.5px] leading-relaxed text-[#5B4950] sm:mt-3 sm:text-sm">
               A curated selection of fashion, beauty, and lifestyle projects,
               showcasing different concepts, styling, and visual directions.
             </p>
           </div>
 
-          <div className="flex flex-col gap-6 border-t border-[rgba(31,23,26,0.1)] pt-5">
+          <div className="flex flex-col gap-5 border-t border-[rgba(31,23,26,0.1)] pt-4 sm:gap-6 sm:pt-5">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={current.id}
@@ -146,16 +152,16 @@ export function LookbookSlider({ onOpenLightbox }: LookbookSliderProps) {
                   {String(activeIndex + 1).padStart(2, "0")} /{" "}
                   {String(total).padStart(2, "0")}
                 </p>
-                <h4 className="mt-1.5 font-serif text-2xl font-light leading-snug text-[#1F171A] sm:text-[1.75rem]">
+                <h4 className="mt-1.5 break-words font-serif text-[1.45rem] font-light leading-snug text-[#1F171A] sm:text-[1.6rem] lg:text-[1.75rem]">
                   {current.title}
                 </h4>
-                <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[#8F455C]">
+                <p className="mt-1.5 break-words text-[10.5px] font-medium uppercase tracking-[0.18em] text-[#8F455C] sm:mt-2 sm:text-[11px] sm:tracking-[0.2em]">
                   {current.brand} · {current.platform}
                 </p>
               </motion.div>
             </AnimatePresence>
 
-            <div className="grid max-w-[430px] grid-cols-3 gap-2.5 sm:grid-cols-6">
+            <div className="grid w-full max-w-[430px] grid-cols-6 gap-1.5 sm:gap-2.5 md:max-w-none lg:max-w-[430px]">
               {LOOKBOOK_SLIDES.map((slide, idx) => {
                 const isActive = idx === activeIndex;
                 const thumbFit =
@@ -170,7 +176,7 @@ export function LookbookSlider({ onOpenLightbox }: LookbookSliderProps) {
                     onClick={() => setActiveIndex(idx)}
                     aria-label={`View slide ${idx + 1}: ${slide.title}`}
                     aria-current={isActive ? "true" : undefined}
-                    className={`group text-left transition-opacity duration-300 ${
+                    className={`group touch-manipulation py-1 text-left transition-opacity duration-300 ${
                       isActive ? "opacity-100" : "opacity-55 hover:opacity-100"
                     }`}
                   >

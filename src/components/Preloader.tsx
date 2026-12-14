@@ -77,7 +77,8 @@ export function Preloader({ assets, onDone }: PreloaderProps) {
     }
   }, [canFinish, progress, onDone]);
 
-  const letters = "Jessica Naurellia".split("");
+  const firstLetters = "Jessica".split("");
+  const lastLetters = "Naurellia".split("");
 
   return (
     <motion.div
@@ -90,14 +91,14 @@ export function Preloader({ assets, onDone }: PreloaderProps) {
           ? { opacity: 0, transition: { duration: 0.3 } }
           : { y: "-100%", transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] } }
       }
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden px-6"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden px-5 sm:px-6"
       style={{
         background:
           "linear-gradient(165deg, #FAF6F4 0%, #FAF6F4 55%, #F6E9ED 100%)",
       }}
     >
       {/* Botanical bloom */}
-      <div className="relative mb-2 flex h-[170px] items-end justify-center">
+      <div className="relative mb-2 flex h-[140px] items-end justify-center sm:h-[170px]">
         <BloomingFlower
           variant="blush"
           size={120}
@@ -108,32 +109,49 @@ export function Preloader({ assets, onDone }: PreloaderProps) {
         />
       </div>
 
-      {/* Name reveal */}
+      {/* Name reveal — keep each word intact across narrow mobile screens */}
       <h1
         aria-hidden="true"
-        className="flex flex-wrap justify-center font-serif text-4xl font-light tracking-[0.04em] text-[#1F171A] sm:text-5xl"
+        className="flex flex-wrap items-baseline justify-center gap-x-2.5 font-serif text-[2rem] font-light tracking-[0.04em] text-[#1F171A] min-[375px]:text-[2.35rem] sm:gap-x-3.5 sm:text-5xl"
       >
-        {letters.map((char, i) => (
-          <motion.span
-            key={`${char}-${i}`}
-            initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.55,
-              delay: 0.35 + i * 0.045,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className={`inline-block ${
-              i >= 8 ? "italic text-[#8F455C]" : ""
-            } ${char === " " ? "w-3 sm:w-4" : ""}`}
-          >
-            {char === " " ? "\u00A0" : char}
-          </motion.span>
-        ))}
+        <span className="inline-flex whitespace-nowrap">
+          {firstLetters.map((char, i) => (
+            <motion.span
+              key={`first-${char}-${i}`}
+              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.55,
+                delay: 0.35 + i * 0.045,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="inline-block"
+            >
+              {char}
+            </motion.span>
+          ))}
+        </span>
+        <span className="inline-flex whitespace-nowrap italic text-[#8F455C]">
+          {lastLetters.map((char, i) => (
+            <motion.span
+              key={`last-${char}-${i}`}
+              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.55,
+                delay: 0.35 + (i + 8) * 0.045,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="inline-block"
+            >
+              {char}
+            </motion.span>
+          ))}
+        </span>
       </h1>
 
       {/* Hairline progress */}
-      <div className="mt-9 w-48 sm:w-60">
+      <div className="mt-7 w-44 sm:mt-9 sm:w-60">
         <div className="relative h-px w-full bg-[rgba(31,23,26,0.14)]">
           <div
             className="absolute inset-y-0 left-0 bg-[#8F455C]"

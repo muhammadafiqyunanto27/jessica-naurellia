@@ -36,6 +36,14 @@ export function Footer() {
             TikTok
           </a>
           <a
+            href={PROFILE.contacts.linkedin.href}
+            target="_blank"
+            rel="noreferrer"
+            className="editorial-link touch-manipulation py-1.5 hover:text-[#1F171A]"
+          >
+            LinkedIn
+          </a>
+          <a
             href={PROFILE.pdfUrl}
             download={PROFILE.pdfFilename}
             className="editorial-link touch-manipulation py-1.5 hover:text-[#1F171A]"

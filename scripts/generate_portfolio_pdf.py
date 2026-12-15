@@ -171,6 +171,11 @@ PROFILE = {
             "display": "@jejessii.n",
             "uri": "https://tiktok.com/@jejessii.n",
         },
+        "linkedin": {
+            "label": "LinkedIn",
+            "display": "in/jessicanaurellia",
+            "uri": "https://www.linkedin.com/in/jessicanaurellia-492a113b2/",
+        },
     },
 }
 
@@ -1614,6 +1619,7 @@ def build_comcard_and_contact(pdf: EditorialPDF) -> None:
         PROFILE["contacts"]["email"],
         PROFILE["contacts"]["instagram"],
         PROFILE["contacts"]["tiktok"],
+        PROFILE["contacts"]["linkedin"],
     ]
     half_w = (CONTENT_W - 72.0) / 2.0
     for idx, c in enumerate(contacts_order):

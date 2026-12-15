@@ -101,6 +101,10 @@ export const PROFILE = {
       handle: "@jejessii.n",
       href: "https://tiktok.com/@jejessii.n",
     },
+    linkedin: {
+      handle: "in/jessicanaurellia",
+      href: "https://www.linkedin.com/in/jessicanaurellia-492a113b2/",
+    },
   },
 };
 

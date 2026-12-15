@@ -271,6 +271,33 @@ export function ContactSection() {
                   <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                 </a>
               </div>
+
+              <div className="flex items-center justify-between gap-3 py-3.5 sm:py-4">
+                <div className="min-w-0">
+                  <dt className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#826A73]">
+                    LinkedIn
+                  </dt>
+                  <dd className="mt-1">
+                    <a
+                      href={PROFILE.contacts.linkedin.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="break-all font-serif text-[1.2rem] font-normal text-[#1F171A] transition-colors hover:text-[#8F455C] min-[390px]:text-[1.35rem] sm:break-normal sm:text-2xl"
+                    >
+                      {PROFILE.contacts.linkedin.handle}
+                    </a>
+                  </dd>
+                </div>
+                <a
+                  href={PROFILE.contacts.linkedin.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="-mr-2.5 inline-flex min-h-[40px] shrink-0 touch-manipulation items-center gap-1 px-2.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#8F455C] hover:text-[#1F171A]"
+                >
+                  <span>Visit</span>
+                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                </a>
+              </div>
             </dl>
           </motion.div>
         </div>

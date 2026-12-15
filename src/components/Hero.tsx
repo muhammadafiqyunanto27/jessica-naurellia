@@ -209,6 +209,7 @@ export function Hero({ onExploreArchive }: HeroProps) {
                   <img
                     src={PROFILE.heroPrimaryImage}
                     alt="Jessica Naurellia monochrome portrait"
+                    fetchPriority="high"
                     className="h-full w-full object-contain"
                   />
                 </div>
